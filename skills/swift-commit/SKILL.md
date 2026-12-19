@@ -100,16 +100,13 @@ Detect the repo's convention first (`git log --oneline -5`):
 - Body only when it adds a fact. A one-line change gets a one-line message.
 - No generic filler ("update code", "fix bug", "changes").
 
-## Step 6: Commit
+### Commit message standard (Conventional Commits)
 
-- **Tell:** `git commit` succeeds but the working tree still has unstaged changes from the same edit.
-- **Why:** a partial commit leaves the tree in a state the tests were not run against.
-- **Fix:** stage the remaining intended files and amend, or report the leftover files.
+When the repo uses Conventional Commits, the message MUST follow this structure:
 
-- **Tell:** the commit hook rejects the commit.
-- **Why:** a hook is a project gate, same as the test suite.
-- **Fix:** read the hook's output, fix the cause, re-run the suite, and retry. Do not bypass with `--no-verify` unless the user explicitly asked.
+```text
+<type>[optional scope]: <description>
 
-## Report
+[optional body]
 
-After the commit:
+[optional footer(s)]
